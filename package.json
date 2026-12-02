@@ -1,0 +1,13 @@
+{
+  "name": "phonevps-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vercel-hosted status dashboard and keep-alive for a PhoneVPS panel behind ngrok.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  }
+}

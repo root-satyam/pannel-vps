@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhoneVPS dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <strong>PhoneVPS</strong>
+        <span class="muted">dashboard</span>
+      </div>
+      <button class="ghost" id="refresh" type="button">Refresh</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <label class="lbl" for="panelUrl">Panel address (ngrok)</label>
+        <div class="row">
+          <input id="panelUrl" type="url" placeholder="https://your-name.ngrok-free.app" spellcheck="false" />
+          <button id="saveUrl" class="primary" type="button">Save</button>
+        </div>
+        <p class="hint">
+          Paste the URL <code>npm start</code> prints on your PC. It is kept in this browser only,
+          so when ngrok gives you a new address you just paste it here — no redeploy.
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="card stat">
+          <span class="lbl">Status</span>
+          <strong id="statState">checking…</strong>
+          <span class="sub" id="statChecked">—</span>
+        </div>
+        <div class="card stat">
+          <span class="lbl">Response</span>
+          <strong id="statMs">—</strong>
+          <span class="sub" id="statCode">—</span>
+        </div>
+        <div class="card stat">
+          <span class="lbl">Login</span>
+          <strong id="statAuth">—</strong>
+          <span class="sub">password + agent key</span>
+        </div>
+        <div class="card stat">
+          <span class="lbl">Tunnel reported by panel</span>
+          <strong id="statTunnel" class="small">—</strong>
+          <span class="sub" id="statDevices">—</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <label class="lbl" for="agentKey">Phone connect command</label>
+          <span class="badge">agent key stays on this device</span>
+        </div>
+        <div class="row">
+          <input id="agentKey" type="password" placeholder="agent key (data/agent-key.txt)" spellcheck="false" />
+          <button id="showKey" class="ghost" type="button">Show</button>
+        </div>
+        <pre id="cmd" class="cmd">Set a panel address above to build the command.</pre>
+        <div class="row">
+          <button id="copyCmd" class="primary" type="button">Copy command</button>
+          <a id="openPanel" class="link" href="#" target="_blank" rel="noopener noreferrer">Open panel</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="lbl">Keep-alive</span>
+        <p class="hint">
+          Point a free pinger (cron-job.org, UptimeRobot, uptime-kuma) at the URL below every 3–5
+          minutes. Each hit probes the panel, which keeps the ngrok tunnel and the panel warm while
+          you are away.
+        </p>
+        <pre id="pingUrl" class="cmd">—</pre>
+        <button id="copyPing" class="ghost" type="button">Copy keep-alive URL</button>
+      </section>
+    </main>
+
+    <footer class="muted">
+      Hosted on Vercel. The panel itself runs on your PC with ngrok — serverless cannot host
+      WebSockets or shells.
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
